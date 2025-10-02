@@ -33,4 +33,51 @@ describe("Counter", () => {
 
     expect(zero).toBeVisible();
   });
+
+  test("it shoul increase the count when clicked add button once", () => {
+    render(<Counter initial={0} />);
+    const button = screen.getByText("Add");
+    button.click();
+    const count = screen.getByText("1");
+    expect(count).toBeVisible();
+  });
+
+  test("it shoul decrease the count when clicked remove button once 3", () => {
+    render(<Counter initial={3} />);
+    const button = screen.getByText("Remove");
+    button.click();
+    const count = screen.getByText("2");
+    expect(count).toBeVisible();
+  });
+
+  test("it shoul clear the count when clicked clear button once", () => {
+    render(<Counter initial={5} />);
+    const button = screen.getByText("Clear");
+    button.click();
+    const count = screen.getByText("0");
+    expect(count).toBeVisible();
+  });
+
+  test("it shoul increase the count when clicked add button twice", () => {
+    render(<Counter initial={5} />);
+    const button = screen.getByText("Add");
+    button.click();
+    button.click();
+    const count = screen.getByText("7");
+    expect(count).toBeVisible();
+  });
+  test("it should not allow negative count when clicked remove button", () => {
+    render(<Counter initial={0} />);
+    const button = screen.getByText("Remove");
+    button.click();
+    const count = screen.getByText("0");
+    expect(count).toBeVisible();
+  });
+  test("it should not allow negative count when clickeed clear button", () => {
+    render(<Counter initial={0} />);
+    const button = screen.getByText("Clear");
+    button.click();
+    const count = screen.getByText("0");
+    expect(count).toBeVisible();
+  });
 });
