@@ -14,4 +14,10 @@ describe("Counter", () => {
     const button = screen.getByText("Add");
     expect(button).toBeInTheDocument();
   });
+
+  test("render remove button", () => {
+    render(<Counter />);
+    const button = screen.getByText("Remove");
+    expect(button).toBeInTheDocument();
+  });
 });
