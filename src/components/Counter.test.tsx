@@ -8,4 +8,10 @@ describe("Counter", () => {
     const buttons = screen.getAllByRole("button");
     expect(buttons).toHaveLength(3);
   });
+
+  test("render add button", () => {
+    render(<Counter />);
+    const button = screen.getByText("Add");
+    expect(button).toBeInTheDocument();
+  });
 });
