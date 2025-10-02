@@ -3,7 +3,7 @@ export default function Counter() {
     <div>
       <button>Add</button>
       <button>Remove</button>
-      <button>Some button</button>
+      <button>Clear</button>
     </div>
   );
 }
