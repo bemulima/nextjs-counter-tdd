@@ -26,4 +26,11 @@ describe("Counter", () => {
     const button = screen.getByText("Clear");
     expect(button).toBeInTheDocument();
   });
+
+  test("render 0 by default", () => {
+    render(<Counter />);
+    const zero = screen.getByText("0");
+
+    expect(zero).toBeVisible();
+  });
 });
