@@ -20,4 +20,10 @@ describe("Counter", () => {
     const button = screen.getByText("Remove");
     expect(button).toBeInTheDocument();
   });
+
+  test("render clear button", () => {
+    render(<Counter />);
+    const button = screen.getByText("Clear");
+    expect(button).toBeInTheDocument();
+  });
 });
